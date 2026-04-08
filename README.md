@@ -1,35 +1,35 @@
-# clinical-data-analysis-r-introductory
-Clinical data analysis project in R focused on data cleaning, exploratory analysis, and visualization of clinical datasets
-# Clinical Data Cleaning and Exploratory Analysis in R
+# Clinical Data Validation, Cleaning and Exploratory Analysis in R
 
 ## Overview
 
-This project focuses on cleaning and analyzing a clinical dataset related to diabetes. The objective is to transform raw and inconsistent data into a structured and reliable dataset suitable for analysis, reporting, and potential clinical decision-making.
+This project focuses on the validation, cleaning, and exploratory analysis of real-world clinical trial data obtained from ClinicalTrials.gov. The objective is to ensure data quality, transform raw data into a structured format, and generate insights relevant to clinical research and data analysis.
 
 ---
 
 ## Objectives
 
-* Clean and preprocess clinical data
-* Identify and handle missing or inconsistent values
-* Detect and manage outliers
+* Validate data quality and detect inconsistencies
+* Clean and preprocess clinical trial data
+* Handle missing values and duplicates
+* Standardize dataset structure
 * Perform exploratory data analysis (EDA)
-* Generate insights related to diabetes risk factors
+* Generate visual insights from clinical data
 
 ---
 
 ## Dataset
 
-* Pima Indians Diabetes Dataset
-* Source: National Institute of Diabetes and Digestive and Kidney Diseases (NIDDK)
+* Source: ClinicalTrials.gov
+* Domain: Clinical trial registry data
 
-The dataset includes clinical variables such as:
+The dataset includes variables such as:
 
-* Glucose concentration
-* Blood pressure
-* Body Mass Index (BMI)
-* Insulin levels
-* Age and number of pregnancies
+* Study identifier (nct_number)
+* Study title
+* Conditions
+* Enrollment size
+* Study type
+* Sponsor information
 
 ---
 
@@ -40,20 +40,32 @@ The dataset includes clinical variables such as:
 * dplyr
 * ggplot2
 * janitor
-* naniar
+
+---
+
+## Data Validation Approach
+
+The following validation checks were implemented:
+
+* Detection of missing values in key variables (nct_number, conditions)
+* Identification of duplicate records based on study ID
+* Validation and conversion of numeric fields (enrollment)
+* Structural verification of dataset consistency
+
+A validation report was generated to summarize data quality issues.
 
 ---
 
 ## Data Cleaning Process
 
-The following steps were applied:
+The data cleaning workflow included:
 
 1. Standardization of column names
-2. Identification of invalid values (e.g., zero values in clinical variables)
-3. Replacement of invalid values with missing values (NA)
-4. Imputation of missing data using mean values
-5. Removal of duplicate records
-6. Validation of dataset structure and consistency
+2. Selection of relevant variables
+3. Conversion of data types (e.g., enrollment to numeric)
+4. Removal of missing values in critical fields
+5. Elimination of duplicate records
+6. Preparation of a clean dataset for analysis
 
 ---
 
@@ -61,18 +73,25 @@ The following steps were applied:
 
 The analysis includes:
 
-* Distribution of glucose levels
-* Relationship between glucose levels and diabetes outcome
-* Correlation analysis among clinical variables
-* Comparison of BMI between diabetic and non-diabetic groups
+* Summary statistics of clinical trials
+* Distribution of study enrollment sizes
+* Identification of patterns in clinical trial data
 
 ---
 
-## Results
+## Key Findings
 
-* A clean and structured dataset suitable for further analysis or modeling
-* Identification of key variables associated with diabetes outcomes
-* Improved overall data quality and consistency
+* Clinical trial enrollment shows high variability across studies
+* Data cleaning improved consistency and removed duplicate entries
+* Structured datasets enable more reliable downstream analysis
+
+---
+
+## Output Files
+
+* clean_data.csv: Cleaned dataset ready for analysis
+* validation_report.csv: Summary of data quality checks
+* plot_enrollment.png: Visualization of enrollment distribution
 
 ---
 
@@ -81,10 +100,9 @@ The analysis includes:
 clinical-data-cleaning-r/
 
 ├── data/              # Raw dataset
-├── scripts/           # R scripts for cleaning and analysis
+├── scripts/           # Data validation, cleaning, and analysis scripts
 ├── output/            # Processed data and visualizations
 ├── README.md          # Project documentation
-└── clinical_project.Rproj
 
 ---
 
@@ -100,8 +118,8 @@ git clone https://github.com/yourusername/clinical-data-cleaning-r.git
 
 3. Run the scripts in the following order:
 
-* 01_data_cleaning.R
-* 02_eda.R
+* scripts/01_data_validation_cleaning.R
+* scripts/02_eda_analysis.R
 
 ---
 
@@ -109,18 +127,11 @@ git clone https://github.com/yourusername/clinical-data-cleaning-r.git
 
 This project demonstrates practical experience in:
 
-* Clinical data cleaning and preprocessing
-* Data quality assurance aligned with good practices
-* Exploratory data analysis in healthcare datasets
-* Use of R for real-world data handling
-
----
-
-## Key Insights
-
-* Elevated glucose levels are strongly associated with diabetes outcomes
-* BMI shows noticeable differences between diabetic and non-diabetic groups
-* Data cleaning significantly improves dataset reliability and usability
+* Clinical data validation and quality control
+* Data cleaning aligned with industry practices
+* Handling real-world healthcare datasets
+* Data analysis using R
+* Structured reporting of data quality
 
 ---
 
@@ -134,7 +145,8 @@ Experience in Quality Assurance and Data Analysis
 
 ## Notes
 
-* This project uses publicly available data
+* This project uses publicly available data from ClinicalTrials.gov
 * No sensitive or personal patient information is included
 
 ---
+
